@@ -10,6 +10,7 @@
 
 <BorderPane prefWidth="1500.0" prefHeight="800.0"
             stylesheets="@../css/sidebar.css"
+            fx:controller="com.laibrary.controller.MainController"
             xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml">
 
@@ -28,16 +29,16 @@
             </Label>
 
             <!-- NAVIGATION -->
-            <Button text="My Library"/>
-            <Button text="Favorites"/>
-            <Button text="Suggestions"/>
+            <Button fx:id="libraryButton" text="My Library"/>
+            <Button fx:id="favoritesButton" text="Favorites"/>
+            <Button fx:id="suggestionsButton" text="Suggestions"/>
 
             <!-- VERTICAL SPACING -->
             <Region VBox.vgrow="ALWAYS"/>
 
             <!-- CONFIGURATION AND PROFILES -->
-            <Button text="My Profiles"/>
-            <Button text="Configurations"/>
+            <Button fx:id="profilesButton" text="My Profiles"/>
+            <Button fx:id="configsButton" text="Configurations"/>
         </VBox>
     </left>
 
