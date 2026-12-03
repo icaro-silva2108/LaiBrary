@@ -8,12 +8,11 @@ import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.paint.Color;
-import javafx.scene.text.Text;
 import javafx.util.Duration;
 
-public class AnimationController {
+public class ContentAreaAnimationController {
 
-    public static void configureHover(Button button) {
+    public static void contentAreaConfigureHover(Button button) {
 
         Color defaultColor = Color.web("#2B2D31");
         Color hoverColor = Color.web("#FFFFFF");
@@ -21,37 +20,29 @@ public class AnimationController {
         Color hoverTextColor = Color.web("#2B2D31");
         CornerRadii radius = new CornerRadii(10);
         Duration duration = Duration.millis(250);
-        Text buttonText = new Text(button.getText());
-
-        button.setText("");
-        button.setGraphic(buttonText);
-        buttonText.setFill(defaultTextColor);
 
         button.setBackground(new Background(new BackgroundFill(defaultColor, radius, Insets.EMPTY)));
+        button.setTextFill(defaultTextColor);
         button.setOnMouseEntered(
                 e -> animateButtonBackground(
-                    button,
-                    defaultColor,
-                    hoverColor,
-                    buttonText,
-                    defaultTextColor,
-                    hoverTextColor,
-                    radius,
-                    duration,
-                    1
+                        button,
+                        defaultColor,
+                        hoverColor,
+                        defaultTextColor,
+                        hoverTextColor,
+                        radius,
+                        duration
                 )
         );
         button.setOnMouseExited(
                 e -> animateButtonBackground(
-                    button,
-                    hoverColor,
-                    defaultColor,
-                    buttonText,
-                    hoverTextColor,
-                    defaultTextColor,
-                    radius,
-                    duration,
-                    -1
+                        button,
+                        hoverColor,
+                        defaultColor,
+                        hoverTextColor,
+                        defaultTextColor,
+                        radius,
+                        duration
                 )
         );
     }
@@ -60,12 +51,10 @@ public class AnimationController {
             Button button,
             Color initialColor,
             Color endingColor,
-            Text buttonText,
             Color initialTextColor,
             Color endingTextColor,
             CornerRadii radius,
-            Duration duration,
-            int direction) {
+            Duration duration) {
 
         Transition transition = new Transition() {
             {
@@ -79,9 +68,7 @@ public class AnimationController {
                 Color currentColor = initialColor.interpolate(endingColor, frac);
                 Color currentTextColor = initialTextColor.interpolate(endingTextColor, frac);
                 button.setBackground(new Background(new BackgroundFill(currentColor, radius, Insets.EMPTY)));
-
-                buttonText.setTranslateX(10 + 10 * frac * direction);
-                buttonText.setFill(currentTextColor);
+                button.setTextFill(currentTextColor);
             }
         };
         transition.play();

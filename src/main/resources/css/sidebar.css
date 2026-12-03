@@ -1,5 +1,10 @@
+.app-root {
+    -fx-background-color: #2B2D31;
+}
+
 .sidebar {
     -fx-background-color: #3C3F45;
+    -fx-background-radius: 15px;
 }
 
 .sidebar .button {
@@ -10,5 +15,22 @@
 }
 
 .content-area {
+    -fx-background-color: #3C3F45;
+    -fx-background-radius: 15px;
+}
+
+.content-area .header {
     -fx-background-color: #2B2D31;
+    -fx-background-radius: 15px;
+}
+
+.content-area .search-field {
+    -fx-background-color: #3C3F45;
+    -fx-background-radius: 10px;
+    -fx-text-fill: #94a3b8;
+}
+
+.content-area .controls {
+    -fx-background-color: #2B2D31;
+    -fx-background-radius: 15px;
 }

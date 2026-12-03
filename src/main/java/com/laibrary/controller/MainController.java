@@ -1,6 +1,7 @@
 package com.laibrary.controller;
 
-import com.laibrary.animation.AnimationController;
+import com.laibrary.animation.ContentAreaAnimationController;
+import com.laibrary.animation.SidebarAnimationController;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -23,12 +24,21 @@ public class MainController {
     private Button configsButton;
 
     @FXML
+    private Button filterButton;
+
+    @FXML
+    private Button sortButton;
+
+    @FXML
     public void initialize() {
 
-        AnimationController.configureHover(libraryButton);
-        AnimationController.configureHover(favoritesButton);
-        AnimationController.configureHover(suggestionsButton);
-        AnimationController.configureHover(profilesButton);
-        AnimationController.configureHover(configsButton);
+        SidebarAnimationController.sidebarConfigureHover(libraryButton);
+        SidebarAnimationController.sidebarConfigureHover(favoritesButton);
+        SidebarAnimationController.sidebarConfigureHover(suggestionsButton);
+        SidebarAnimationController.sidebarConfigureHover(profilesButton);
+        SidebarAnimationController.sidebarConfigureHover(configsButton);
+
+        ContentAreaAnimationController.contentAreaConfigureHover(filterButton);
+        ContentAreaAnimationController.contentAreaConfigureHover(sortButton);
     }
 }
