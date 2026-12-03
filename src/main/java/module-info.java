@@ -3,6 +3,6 @@ module com.laibrary {
     requires javafx.fxml;
 
 
-    opens com.laibrary to javafx.fxml;
-    exports com.laibrary;
+    opens com.laibrary.application to javafx.fxml;
+    exports com.laibrary.application;
 }

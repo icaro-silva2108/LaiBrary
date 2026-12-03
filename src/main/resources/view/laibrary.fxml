@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.Region?>
+
+<BorderPane prefWidth="1500.0" prefHeight="800.0"
+            stylesheets="@../css/sidebar.css"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml">
+
+    <left>
+        <VBox spacing="5.0" prefWidth="300.0" styleClass="sidebar">
+
+            <padding>
+                <Insets bottom="20.0" left="15.0" right="15.0" top="20.0"/>
+            </padding>
+
+            <!-- LOGO -->
+            <Label textFill="#94a3b8" alignment="TOP_CENTER" text="LaiBrary">
+                <VBox.margin>
+                    <Insets bottom="120.0"/>
+                </VBox.margin>
+            </Label>
+
+            <!-- NAVIGATION -->
+            <Button text="My Library"/>
+            <Button text="Favorites"/>
+            <Button text="Suggestions"/>
+
+            <!-- VERTICAL SPACING -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- CONFIGURATION AND PROFILES -->
+            <Button text="My Profiles"/>
+            <Button text="Configurations"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane styleClass="content-area">
+            <Label text="ContentArea"/>
+        </StackPane>
+    </center>
+
+</BorderPane>

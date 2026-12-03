@@ -1,4 +1,4 @@
-package com.laibrary;
+package com.laibrary.application;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -12,7 +12,7 @@ public class LaiBraryApplication extends Application {
     public void start(Stage stage) throws Exception {
 
         FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/view/laibrary-view.fxml")
+                getClass().getResource("/view/laibrary.fxml")
         );
 
         Parent root = loader.load();
